@@ -1,6 +1,6 @@
+import { useEffect, useRef } from 'react';
 import { Layers, Sparkles, MousePointerClick, Eye, Cpu } from 'lucide-react';
 import { RESUME_DATA } from '../../data/resumeData';
-import { cn } from '../../utils/cn';
 
 function ServiceCornerIcon({ type }) {
   const IconMap = {
@@ -24,17 +24,51 @@ function ServiceCornerIcon({ type }) {
   );
 }
 
-/* Concave 3D cylinder curve transforms matching screenshot #4 */
-const CARD_TRANSFORMS = [
-  'lg:[transform:perspective(1100px)_rotateY(22deg)_scale(1.06)] lg:z-30',
-  'lg:[transform:perspective(1100px)_rotateY(10deg)_scale(0.95)] lg:z-20',
-  'lg:[transform:perspective(1100px)_rotateY(0deg)_scale(0.9)] lg:z-10',
-  'lg:[transform:perspective(1100px)_rotateY(-10deg)_scale(0.95)] lg:z-20',
-  'lg:[transform:perspective(1100px)_rotateY(-22deg)_scale(1.06)] lg:z-30',
-];
-
 export default function ServicesCarousel() {
   const services = RESUME_DATA.services;
+  const trackRef = useRef(null);
+
+  useEffect(() => {
+    let frameId;
+
+    const updateCurve = () => {
+      if (!trackRef.current) return;
+
+      const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+      const cards = trackRef.current.querySelectorAll('article');
+      const viewportCenter = window.innerWidth / 2;
+
+      cards.forEach((card) => {
+        if (!isDesktop) {
+          card.style.transform = '';
+          card.style.zIndex = '';
+          card.style.opacity = '';
+          return;
+        }
+
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.left + rect.width / 2;
+        const distance = (cardCenter - viewportCenter) / Math.max(rect.width * 1.08, 1);
+        const clampedDistance = Math.max(-2.15, Math.min(2.15, distance));
+
+        if (Math.abs(clampedDistance) < 0.25) {
+          card.style.transform = 'perspective(1100px) translateY(-2px) rotateY(0deg) scale(1)';
+        } else {
+          const curve = clampedDistance * -20;
+          const scale = 0.92 - Math.min(Math.abs(clampedDistance) * 0.035, 0.1);
+          card.style.transform = `perspective(1100px) translateY(${Math.abs(clampedDistance) * 3}px) rotateY(${curve}deg) scale(${scale})`;
+        }
+
+        card.style.zIndex = String(30 - Math.round(Math.abs(clampedDistance) * 8));
+        card.style.opacity = String(Math.abs(clampedDistance) > 2.05 ? 0.72 : 1);
+      });
+
+      frameId = requestAnimationFrame(updateCurve);
+    };
+
+    updateCurve();
+    return () => cancelAnimationFrame(frameId);
+  }, []);
 
   return (
     <section className="py-14 sm:py-20 overflow-hidden bg-[#FCFBF7]">
@@ -47,15 +81,13 @@ export default function ServicesCarousel() {
       </div>
 
       {/* Infinite Right-to-Left Service Marquee */}
-      <div className="mt-12 sm:mt-16 overflow-hidden px-0 pb-2 pt-2">
-        <div className="animate-marquee flex w-max items-center gap-4 px-2">
+      <div className="mt-12 sm:mt-16 overflow-hidden px-0 pb-2 pt-2" style={{ perspective: '1200px' }}>
+        <div ref={trackRef} className="animate-marquee flex w-max items-center gap-4 px-2">
           {[...services, ...services].map((service, idx) => (
             <article
               key={`${service.id}-${idx}`}
-              className={cn(
-                'w-[270px] shrink-0 sm:w-[300px] lg:w-[300px] bg-[#232323] text-white rounded-[22px] p-6 sm:p-7 min-h-[250px] flex flex-col justify-between dark-card-glow border border-white/[0.06] transition-all duration-300 hover:border-[#D97736]/40 hover:-translate-y-1',
-                idx < 5 ? CARD_TRANSFORMS[idx] : CARD_TRANSFORMS[idx % 5]
-              )}
+              className="w-[270px] shrink-0 sm:w-[300px] lg:w-[300px] bg-[#232323] text-white rounded-[22px] p-6 sm:p-7 min-h-[250px] flex flex-col justify-between dark-card-glow border border-white/[0.06] transition-[transform,opacity,border-color] duration-75 ease-linear hover:border-[#D97736]/40 origin-center"
+              style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
             >
               <div>
                 <ServiceCornerIcon type={service.iconType} />
