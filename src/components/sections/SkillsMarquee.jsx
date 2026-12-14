@@ -10,9 +10,9 @@ export default function SkillsMarquee() {
           {pills.map((skill, idx) => (
             <div
               key={`${skill}-${idx}`}
-              className="flex items-center gap-3 bg-white rounded-full px-6 py-3 pill-glow shrink-0"
+              className="depth-card flex items-center gap-3 bg-white rounded-full px-6 py-3 pill-glow shrink-0"
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E5483B] shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#F36B21] shrink-0" />
               <span className="font-serif text-[20px] sm:text-[23px] text-[#181818] tracking-[-0.01em] whitespace-nowrap">
                 {skill}
               </span>

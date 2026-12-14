@@ -12,7 +12,7 @@ export default function HeroSection() {
           <h1 className="font-serif text-[2.75rem] sm:text-[4rem] md:text-[4.65rem] leading-[1.08] tracking-[-0.02em] text-[#181818]">
             <span className="inline-flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
               <span>I</span>
-              <span className="inline-block bg-[#9BA0FA] border-[2.5px] border-[#181818] px-4 sm:px-5 py-0.5 rounded-[10px] -rotate-2 shadow-[0_2px_0_#181818] leading-none">
+              <span className="hero-highlight inline-block bg-[#F36B21] border-[2.5px] border-[#181818] px-4 sm:px-5 py-0.5 rounded-[10px] -rotate-2 shadow-[0_2px_0_#181818] leading-none">
                 {profile.heroBadgeWord}
               </span>
             </span>

@@ -1,36 +1,13 @@
 import { Mail, Phone, ArrowUpRight } from 'lucide-react';
 import { RESUME_DATA } from '../../data/resumeData';
 
-export default function Footer({ onOpenContact }) {
+export default function Footer() {
   const { profile } = RESUME_DATA;
 
   return (
-    <footer className="bg-[#161616] text-white pt-20 pb-12 px-4 sm:px-8">
+    <footer className="bg-[#161616] text-white py-8 px-4 sm:px-8">
       <div className="max-w-6xl mx-auto">
-        {/* Big Serif CTA matching Screenshot #3 bottom peek ("Let's Design!") */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-14 border-b border-white/10">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-[#9A9A9A] mb-3">
-              AVAILABLE FOR 2026 ROLES &amp; COLLABORATIONS
-            </p>
-            <h2 className="font-serif text-[3.25rem] sm:text-[5rem] leading-none tracking-[-0.02em]">
-              Let&apos;s <span className="text-[#D97736]">Build!</span>
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenContact}
-            className="w-fit inline-flex items-center gap-2.5 bg-white text-[#181818] hover:bg-[#D97736] hover:text-white font-medium text-sm px-6 py-3.5 rounded-full transition-colors duration-200"
-          >
-            <Mail className="w-4 h-4" />
-            <span>Start a conversation</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Resume Contact Links & Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 text-sm text-[#A3A3A3]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 text-sm text-[#A3A3A3]">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a
               href={`mailto:${profile.email}`}

@@ -8,7 +8,7 @@ export const RESUME_DATA = {
     email: 'bhanuprathapkollepara@gmail.com',
     linkedinUrl: 'https://www.linkedin.com',
     githubUrl: 'https://github.com',
-    avatarUrl: '/images/profile-portrait.jpg',
+    avatarUrl: '/images/bhanu-passport.png',
     heroBadgeWord: 'Build',
     heroHeadlineSuffix: 'Products that people use',
     heroSummary:
@@ -163,11 +163,11 @@ export const RESUME_DATA = {
       { label: 'ALGORITHMS', color: '#E8C547', icon: 'proximity' },
       { label: 'SCALABILITY', color: '#9D8DF1', icon: 'alignment' },
     ],
-    experienceCount: '3',
+    experienceCount: '2',
     experienceLabel: 'Internships',
     experienceHeading: 'Engineering Full-Stack & AI',
     experienceDescription:
-      'Hands-on industry & virtual internships across Machine Learning, Generative AI (Google Cloud Curriculum), and Python Full-Stack Development.',
+      'Hands-on virtual internships in Generative AI (Google Cloud Curriculum) and Python Full-Stack Development.',
     craftQuote:
       "I don't write code just to pass tests. I engineer clean, scalable systems that solve real problems.",
     educationTitle: 'B.Tech CSE (AIDS)',
@@ -183,17 +183,6 @@ export const RESUME_DATA = {
   },
 
   internships: [
-    {
-      role: 'Machine Learning Intern',
-      company: 'Cognifyz Technologies',
-      program: 'AICTE Internship Program',
-      period: 'April – June 2025',
-      points: [
-        'Gained practical exposure to Machine Learning concepts, algorithms, and model development.',
-        'Worked with Python, NumPy, Pandas, and Scikit-learn for data preprocessing and analysis.',
-        'Explored complete ML workflows including data preparation, model training, and evaluation.',
-      ],
-    },
     {
       role: 'Python Full Stack Development Intern',
       company: 'AICTE – EduSkills Academy',
@@ -233,7 +222,7 @@ export const RESUME_DATA = {
     {
       question: 'Can you share highlights of your internship experience?',
       answer:
-        'I completed three internships: a Machine Learning Internship at Cognifyz Technologies (April–June 2025), a Python Full Stack Development Internship at AICTE–EduSkills Academy (April–June 2025), and a Generative AI Virtual Internship under the AICTE–EduSkills Google Cloud Curriculum (July–September 2024).',
+        'I completed two internships: a Python Full Stack Development Internship at AICTE–EduSkills Academy (April–June 2025) and a Generative AI Virtual Internship under the AICTE–EduSkills Google Cloud Curriculum (July–September 2024).',
     },
     {
       question: 'What kind of AI and full-stack projects have you built?',

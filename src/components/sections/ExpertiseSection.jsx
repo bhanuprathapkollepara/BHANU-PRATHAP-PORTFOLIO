@@ -72,16 +72,18 @@ export default function ExpertiseSection() {
 
           {/* Row of Pastel Circular Tool Badges */}
           <div className="flex flex-wrap items-center gap-3.5 sm:gap-5">
-            {RESUME_DATA.toolBadges.map((tool) => (
+            {RESUME_DATA.toolBadges.map((tool, index) => (
               <div key={tool.name} className="group flex flex-col items-center gap-2">
-                <div
-                  title={tool.name}
-                  className={cn(
-                    'w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full bg-gradient-to-br flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110',
-                    tool.gradient
-                  )}
-                >
-                  <BadgeSymbol glyph={tool.glyph} />
+                <div className="tool-float" style={{ animationDelay: `${index * 0.18}s` }}>
+                  <div
+                    title={tool.name}
+                    className={cn(
+                      'tool-badge w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full bg-gradient-to-br flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3',
+                      tool.gradient
+                    )}
+                  >
+                    <BadgeSymbol glyph={tool.glyph} />
+                  </div>
                 </div>
                 <span className="text-[11px] text-[#9E9E9E] group-hover:text-white transition-colors">
                   {tool.name}
@@ -93,12 +95,13 @@ export default function ExpertiseSection() {
 
         {/* Bottom 3 Dark Elevated Cards */}
         <div className="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-5">
-          {RESUME_DATA.expertiseHighlights.map((item) => {
+          {RESUME_DATA.expertiseHighlights.map((item, index) => {
             const Icon = CardIcons[item.iconType] || Code2;
             return (
               <article
                 key={item.title}
-                className="bg-[#242424] border border-white/[0.06] rounded-[20px] p-7 hover:border-white/[0.15] transition-colors"
+                className="tool-card bg-[#242424] border border-white/[0.06] rounded-[20px] p-7 hover:border-white/[0.15] transition-colors"
+                style={{ animationDelay: `${index * 120}ms` }}
               >
                 <div
                   className="w-10 h-10 rounded-full flex items-center justify-center"

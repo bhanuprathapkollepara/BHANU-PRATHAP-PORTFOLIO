@@ -22,7 +22,7 @@ export default function SelectedWork() {
             <article
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className="group cursor-pointer bg-white rounded-[28px] sm:rounded-[32px] p-6 sm:p-10 shadow-[0_14px_45px_-16px_rgba(0,0,0,0.08)] border border-black/[0.04] hover:shadow-[0_24px_60px_-16px_rgba(0,0,0,0.12)] transition-all duration-300"
+              className="depth-card group cursor-pointer bg-white rounded-[28px] sm:rounded-[32px] p-6 sm:p-10 shadow-[0_14px_45px_-16px_rgba(0,0,0,0.08)] border border-black/[0.04] hover:shadow-[0_24px_60px_-16px_rgba(0,0,0,0.12)] transition-all duration-300"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 {/* Left Content */}

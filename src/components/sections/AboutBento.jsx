@@ -1,8 +1,7 @@
-import { ArrowUpRight } from 'lucide-react';
 import { RESUME_DATA } from '../../data/resumeData';
 
 export default function AboutBento() {
-  const { profile, internships } = RESUME_DATA;
+  const { internships } = RESUME_DATA;
 
   const hobbies = [
     { name: 'Coding', emoji: '⌨️' },
@@ -15,59 +14,7 @@ export default function AboutBento() {
   ];
 
   return (
-    <section id="about" className="bg-[#FCFBF7] px-2 sm:px-4 py-10 sm:py-14">
-      {/* Introduction */}
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-8 md:px-12 py-10 sm:py-14">
-        <div className="grid grid-cols-1 md:grid-cols-[220px_minmax(0,1fr)] gap-8 md:gap-12 items-start">
-          <div className="relative">
-            <div className="aspect-[4/5] max-w-[220px] mx-auto md:mx-0 rounded-[1.75rem] overflow-hidden border border-black/[0.06] shadow-[0_18px_45px_-25px_rgba(0,0,0,0.28)]">
-              <img
-                src={profile.avatarUrl}
-                alt={profile.fullName}
-                className="w-full h-full object-cover grayscale-[12%]"
-              />
-            </div>
-            <div className="absolute -bottom-3 -right-2 md:-right-5 rotate-[-4deg] rounded-full border-2 border-white bg-[#E36D1E] px-4 py-2 text-sm font-bold text-white shadow-md">
-              {profile.firstName.toUpperCase()}
-            </div>
-          </div>
-
-          <div>
-            <h2 className="font-serif text-[2.5rem] sm:text-[3.25rem] leading-none tracking-[-0.03em] text-[#181818]">
-              Hi, I&apos;m <span className="text-[#181818]">{profile.displayName}</span>
-            </h2>
-            <p className="mt-5 font-sans text-[15px] sm:text-[17px] font-bold leading-[1.55] text-[#252525]">
-              A Python full-stack and AI/ML engineer turning complex ideas into useful digital experiences.
-            </p>
-            <p className="mt-4 max-w-[760px] text-[14.5px] sm:text-[16px] leading-[1.75] text-[#5A5A5A]">
-              {profile.heroSummary}
-            </p>
-
-            <button
-              type="button"
-              onClick={() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' })}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#202020] px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-[#E36D1E] hover:-translate-y-0.5"
-            >
-              Let&apos;s work together
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
-
-            <div className="mt-9 grid grid-cols-3 gap-3 sm:max-w-[760px]">
-              {[
-                ['3+', 'Internships'],
-                ['2', 'Featured Projects'],
-                ['4+', 'Industries Explored'],
-              ].map(([value, label]) => (
-                <div key={label} className="rounded-[18px] border border-black/[0.04] bg-white px-3 py-5 text-center shadow-[0_8px_25px_-18px_rgba(0,0,0,0.28)]">
-                  <div className="font-serif text-[2rem] text-[#E36D1E]">{value}</div>
-                  <div className="mt-1 text-[12px] sm:text-[13px] text-[#666666]">{label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <section id="journey" className="bg-[#FCFBF7] px-2 sm:px-4 py-10 sm:py-14">
       {/* Journey */}
       <div className="max-w-[1120px] mx-auto overflow-hidden rounded-[2rem] sm:rounded-[2.75rem] bg-[#181824] px-5 sm:px-10 py-10 sm:py-14 text-white shadow-[0_24px_55px_-36px_rgba(24,24,36,0.8)]">
         <h2 className="text-center font-serif text-[2.25rem] sm:text-[3.25rem] leading-none">My Journey</h2>
@@ -85,7 +32,7 @@ export default function AboutBento() {
                 >
                   <div className={`${isRight ? 'md:text-right md:pr-12' : 'md:col-start-2 md:pl-12'} bg-white/[0.025] md:bg-transparent rounded-2xl p-5 md:p-0`}>
                     <p className="font-serif text-[1.35rem] text-white/90">
-                      {item.period.includes('2025') ? 'Present' : item.period.includes('2024') ? '2024' : '2025'}
+                      {item.period.slice(-4)}
                     </p>
                     <p className="mt-1 font-serif text-[1.2rem] text-white/80">{item.role}</p>
                     <p className="mt-1 text-sm font-bold text-white/90">{item.company}</p>

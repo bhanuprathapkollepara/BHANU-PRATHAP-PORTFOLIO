@@ -5,7 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #fcfbf7;
+    background-color: #fff9f4;
     color: #181818;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
@@ -65,4 +65,119 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #b8b1a3;
+}
+
+.nav-pill {
+  animation: nav-appear 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-highlight {
+  transform-style: preserve-3d;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.hero-highlight:hover {
+  transform: translateY(-3px) rotate(-1deg) translateZ(8px);
+  box-shadow: 0 7px 0 #181818;
+}
+
+.depth-card {
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 280ms ease;
+}
+
+.depth-card:hover {
+  transform: perspective(900px) translateY(-5px) rotateX(1deg) translateZ(6px);
+}
+
+.tool-float {
+  animation: tool-float 4s ease-in-out infinite;
+}
+
+.tool-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.tool-card:hover {
+  transform: perspective(900px) translateY(-7px) translateZ(8px);
+  border-color: rgba(243, 107, 33, 0.5);
+  box-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.8), 0 0 24px rgba(243, 107, 33, 0.08);
+}
+
+.scroll-reveal.is-visible .tool-card {
+  animation: tool-card-rise 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.approach-panel {
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, 0.7), transparent 42%),
+    linear-gradient(125deg, #ffe2d1 0%, #ffc7a8 52%, #ffb58f 100%);
+  box-shadow: 0 30px 70px -48px rgba(104, 57, 34, 0.65);
+}
+
+.portrait-frame img {
+  will-change: transform;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes nav-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tool-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes tool-card-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

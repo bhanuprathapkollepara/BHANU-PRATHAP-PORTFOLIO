@@ -36,8 +36,7 @@ export default function CredentialsSection() {
             Engineering That Delivers – End to End
           </h3>
           <p className="mt-3 text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#525252] max-w-lg mx-auto">
-            Grounded in real-world Machine Learning, Google Cloud Generative AI, and Python
-            Full-Stack internships alongside Cisco and Infosys certifications.
+            Experience in Python Full-Stack Development and Generative AI, backed by Cisco and Infosys certifications.
           </p>
 
           {/* Toggle Pills */}
@@ -71,11 +70,11 @@ export default function CredentialsSection() {
 
         {/* Cards Grid for Selected Tab */}
         {activeTab === 'internships' ? (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
             {RESUME_DATA.internships.map((item) => (
               <article
                 key={`${item.role}-${item.company}`}
-                className="bg-white rounded-[22px] p-6 border border-black/[0.06] shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)] flex flex-col justify-between"
+                className="depth-card bg-white rounded-[22px] p-6 border border-black/[0.06] shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)] flex flex-col justify-between"
               >
                 <div>
                   <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#D97736] bg-[#FDF1E8] px-3 py-1 rounded-full">
